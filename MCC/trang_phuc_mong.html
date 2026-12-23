@@ -149,7 +149,7 @@ else if(c=='\n'){r.push(v);v='';if(r.some(x=>x.trim()))R.push(r);r=[]}else v+=c}
 const H=R.shift().map(s=>s.trim());return R.map(a=>Object.fromEntries(H.map((k,i)=>[k,(a[i]||'').trim().normalize('NFC')])))}
 const get=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw Error(f);return csv(await r.text())};
 const rank=n=>{const i=['_hat','_women','_men'].findIndex(s=>new RegExp(s+'\\.[^.]+$','i').test(n));return i<0?3:i};
-const src=n=>'images/'+encodeURIComponent(n);
+const src=n=>'images/trang_phuc_mong/'+encodeURIComponent(n);
 const pic=(n,alt)=>{const i=el('img');i.src=src(n);i.alt=alt;i.loading='lazy';return i};
 const ORDER=['Mông Hoa','Mông Trắng','Mông Đen','Mông Xanh','Mông Đỏ'];
 const COLOR={'Mông Trắng':'#c9bd97','Mông Đen':'#3b4672','Mông Hoa':'#c4286b','Mông Đỏ':'#b3261e','Mông Xanh':'#146c78'};

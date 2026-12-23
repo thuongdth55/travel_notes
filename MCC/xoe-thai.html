@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xòe Thái</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f3ee;--card:#fff;--text:#231f20;--line:#e2d8d0;--accent:#9b2d5c}
+@media(prefers-color-scheme:dark){:root{--bg:#17151a;--card:#232027;--text:#eee;--line:#3b3640;--accent:#f391b9}}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--accent)}h1{text-align:center;margin:8px 0 0}h2{color:var(--accent);margin-top:28px}p.c{text-align:center}
+.stage{display:block;width:100%;background:linear-gradient(#232a55,#4a2b57);border-radius:20px}
+.sw{transform-origin:0 50px;animation:sw 2.4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-4px)}}
+.fl{animation:fl .7s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(1.08,1.15)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.num b{display:block;font-size:2rem;color:var(--accent)}.num{text-align:center}
+img{width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.sw,.fl{animation:none}}
+</style></head><body>
+<a href="Mù_Cang_Chải_mùa_hoa.html">← Màn chính</a>
+<h1>Xòe Thái</h1>
+<p class="c">Nắm tay nhau, thành một vòng không ai đứng ngoài.</p>
+<svg class="stage" viewBox="0 0 600 385" role="img" aria-label="Các cô gái Thái chibi nắm tay xòe vòng quanh đống lửa">
+<text x="40" y="55" font-size="20">🌸</text><text x="540" y="60" font-size="20">🌸</text><text x="140" y="30" font-size="16">🌸</text>
+<ellipse cx="300" cy="258" rx="255" ry="112" fill="#000" opacity=".2"/>
+<g id="vong"></g></svg>
+<p class="c"><small>Nắm tay quanh lửa · cùng nâng lên, hạ xuống</small></p>
+<script>
+(()=>{
+const pal=['#ff6b9d','#74c0fc','#fff3f8','#ffa94d','#b197fc','#63e6be','#ffd43b','#ff8787'],N=15,colors=Array.from({length:N},(_,i)=>pal[i%pal.length]);
+const CAO=[1,6,11], VAI=[2,4,8,10,13]; // 3/15 búi cao (20%), 5 người quàng khăn qua vai
+const ring=document.getElementById('vong');
+const add=(parent,html,tag='g')=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);e.innerHTML=html;parent.append(e);return e};
+const body=c=>`<ellipse cx="-10" cy="0" rx="9" ry="5" fill="#3b2a2a"/><ellipse cx="10" cy="0" rx="9" ry="5" fill="#3b2a2a"/>
+<path d="M-15-54L-25-6Q0 4 25-6L15-54Z" fill="#221c2b"/><path d="M-23-12Q0-2 23-12" fill="none" stroke="#e03a5f" stroke-width="4"/>
+<path d="M-17-85Q0-92 17-85L15-52H-15Z" fill="${c}"/><path d="M0-84V-58" stroke="#dfe6ee" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 8"/>
+<rect x="-16" y="-58" width="32" height="8" rx="4" fill="#38d9a9"/>`;
+// Đầu: búi cao (tằng cẩu) hoặc búi thấp sau gáy; khăn piêu đội đầu hoặc quàng vai
+const face=`<ellipse cy="5" rx="31" ry="29" fill="#ffd9bd"/><path d="M-31 2Q-32-30 0-30Q32-30 31 2Q18-20 2-18Q-18-20-31 2Z" fill="#1d1626"/>
+<ellipse cx="-12" cy="8" rx="5" ry="6.5" fill="#2b1b1b"/><ellipse cx="12" cy="8" rx="5" ry="6.5" fill="#2b1b1b"/><circle cx="-10.5" cy="5.5" r="2" fill="#fff"/><circle cx="13.5" cy="5.5" r="2" fill="#fff"/>
+<ellipse cx="-21" cy="18" rx="6" ry="4" fill="#ff8fab" opacity=".65"/><ellipse cx="21" cy="18" rx="6" ry="4" fill="#ff8fab" opacity=".65"/><path d="M-6 19Q0 26 6 19" fill="none" stroke="#c2405a" stroke-width="2.5" stroke-linecap="round"/>`;
+const hair='<circle cy="-4" r="35" fill="#1d1626" stroke="#6b5a86" stroke-width="2"/>';
+const head=i=>{
+  const cao=CAO.includes(i), doi=!cao&&!VAI.includes(i);
+  const bui=cao?'<ellipse cy="-47" rx="17" ry="19" fill="#1d1626" stroke="#6b5a86" stroke-width="2"/><path d="M-20-52L20-42" stroke="#e9eef5" stroke-width="4" stroke-linecap="round"/>'
+               :'<circle cx="31" cy="20" r="14" fill="#1d1626" stroke="#6b5a86" stroke-width="2"/><circle cx="35" cy="16" r="4" fill="#e9eef5"/>';
+  const khan=doi?'<path d="M-37-13Q0-60 37-13L40 4L29 8Q31-12 0-20Q-31-12-29 8L-40 4Z" fill="#27346b"/><path d="M-31-23Q0-46 31-23" fill="none" stroke="#ffd43b" stroke-width="4" stroke-dasharray="7 3"/>':'';
+  return `<g transform="translate(0 -118)">${cao?bui:''}${hair}${cao?'':bui}${face}${khan}</g>`;
+};
+// Khăn piêu vắt qua vai, hai đầu thêu buông trước ngực
+const stole='<path d="M-21-84Q0-62 21-84" fill="none" stroke="#f4f0ff" stroke-width="13"/><path d="M-21-84Q0-62 21-84" fill="none" stroke="#27346b" stroke-width="9"/>'+
+  [-22,9].map(x=>`<rect x="${x}" y="-83" width="13" height="56" rx="2" fill="#27346b" stroke="#f4f0ff" stroke-width="2"/><path d="M${x} -46h13M${x} -35h13" stroke="#ffd43b" stroke-width="5"/><path d="M${x} -40h13" stroke="#e03a5f" stroke-width="5"/>`).join('');
+const girls=colors.map(c=>{const g=add(ring,'');const i=ring.children.length-1;return {g,c,body:add(g,body(c)+(VAI.includes(i)?stole:'')),arms:add(g,''),head:add(g,head(i))}});
+const fire=add(ring,'<path d="M-42 4L38-12M42 4L-38-12" stroke="#8d5524" stroke-width="11" stroke-linecap="round"/><g class="fl"><path d="M0-90C12-56 44-44 32-9C23 15-26 15-32-12C-41-44-6-53 0-90Z" fill="#f76707"/><path d="M3-44C9-26 23-20 15-3C6 10-15 6-15-9C-15-26 0-26 3-44Z" fill="#ffd43b"/></g>');
+fire.setAttribute('transform','translate(300 268)');
+const spot=a=>{const d=(Math.sin(a)+1)/2;return {x:300+255*Math.cos(a),y:258+112*Math.sin(a),k:.44+.2*d}};
+function draw(t){
+ const step=2*Math.PI/N, turn=t/24000*2*Math.PI, up=(1-Math.cos(t/2400*2*Math.PI))/2;
+ const P=girls.map((_,i)=>spot(i*step+turn)), H=girls.map((_,i)=>{const h=spot((i+.5)*step+turn);return {x:h.x,y:h.y-(45+85*up)*h.k}});
+ girls.forEach((o,i)=>{
+  const p=P[i], tf=`translate(${p.x} ${p.y}) scale(${p.k})`;
+  o.body.setAttribute('transform',tf);o.head.setAttribute('transform',tf);
+  o.arms.innerHTML=[H[i],H[(i+N-1)%N]].map(h=>{
+   const sx=p.x+(h.x<p.x?-14:14)*p.k, sy=p.y-76*p.k;
+   return `<path d="M${sx} ${sy}Q${sx+(h.x-sx)*.6} ${(sy+h.y)/2+14*p.k} ${h.x} ${h.y}" fill="none" stroke="${o.c}" stroke-width="${11*p.k}" stroke-linecap="round"/><circle cx="${h.x}" cy="${h.y}" r="${7*p.k}" fill="#ffd9bd"/>`}).join('');
+ });
+ // người phía sau vẽ trước, lửa nằm giữa vòng
+ [...girls.map((o,i)=>[P[i].y,o.g]),[262,fire]].sort((a,b)=>a[0]-b[0]).forEach(([,e])=>ring.append(e));
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) draw(1200);
+else {const loop=t=>{draw(t);requestAnimationFrame(loop)};draw(0);requestAnimationFrame(loop)}
+window.veXoe=draw;
+})();
+</script>
+<p>Múa truyền thống của người Thái, có trong lễ hội, đám cưới, mừng nhà mới và sinh hoạt cộng đồng. Phổ biến nhất là <b>xòe vòng</b>.</p>
+<h2>Quy mô</h2>
+<div class="grid num"><div class="card"><b>4</b>tỉnh gắn với di sản khi ghi danh: Yên Bái, Sơn La, Lai Châu, Điện Biên</div>
+<div class="card"><b>5.000</b>người trong màn đại xòe ở Mường Lò năm 2019</div>
+<div class="card"><b>2.026</b>người trong đại xòe Mường Lò tháng 10/2026</div></div>
+<div class="card" style="margin-top:10px">🏅 <b>15/12/2021:</b> UNESCO ghi Nghệ thuật Xòe Thái vào Danh sách Di sản văn hoá phi vật thể đại diện của nhân loại.</div>
+<p>Vùng tiêu biểu: Mường Lò (Yên Bái cũ, nay thuộc Lào Cai), Sơn La, Lai Châu (nổi bật là Than Uyên), Điện Biên.</p>
+<h2>Than Uyên: Tết Độc lập trong vòng xòe</h2>
+<div class="card">🇻🇳 <b>Tết Độc lập là gì?</b> Là cách đồng bào nhiều vùng cao gọi dịp Quốc khánh 2/9 và ăn mừng như một cái Tết: cả nhà sum họp, trẩy hội, vui chơi. Ở Than Uyên còn gọi là “Tết Cờ đỏ Sao vàng”.</div>
+<p>Tại Than Uyên (Lai Châu), các dân tộc hội tụ thổi khèn, múa xòe, hát ca và chơi trò chơi truyền thống.</p>
+<div class="grid num"><div class="card"><b>2.500+</b>người trong vòng xòe tối 1/9/2026</div>
+<div class="card"><b>🏆</b>“Vòng xòe đoàn kết” được xác lập Kỷ lục Việt Nam</div></div>
+<h2>Sáu điệu xòe cổ</h2><div class="grid"><div class="card"><b>🧣 Khắm khăn mơi lẩu</b><br>Nâng khăn mời rượu · hiếu khách</div><div class="card"><b>✳️ Phá xí</b><br>Bổ bốn · toả bốn phương</div><div class="card"><b>↔️ Đổn hôn</b><br>Tiến, lùi · vững vàng</div><div class="card"><b>🌈 Nhôm khăn</b><br>Tung khăn · vui mừng</div><div class="card"><b>👏 Ỏm lọm tốp mứ</b><br>Vòng tròn vỗ tay · sum vầy</div><div class="card"><b>🤝 Khắm khen</b><br>Nắm tay nhau · đoàn kết</div></div>
+<h2>Nhạc cụ giữ nhịp</h2><p>🥁 Trống · chiêng · chũm choẹ · tính tẩu · pí</p>
+<h2>Xem xòe</h2><div class="grid"><a class="card" href="https://www.youtube.com/watch?v=KxJAkGGoAig" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/KxJAkGGoAig/hqdefault.jpg" alt=""><br>▶ Nghệ thuật Xòe của người Thái ở Việt Nam</a><a class="card" href="https://www.youtube.com/watch?v=g50oHFyvERE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/g50oHFyvERE/hqdefault.jpg" alt=""><br>▶ Lễ đón bằng UNESCO tại Nghĩa Lộ</a><a class="card" href="https://www.youtube.com/watch?v=EGbQm6hqDmM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EGbQm6hqDmM/hqdefault.jpg" alt=""><br>▶ Bảo tàng Sơn La với di sản Xòe Thái</a></div>
+</body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng H'Mông cơ bản</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--card:#fff;--text:#222;--muted:#666;--line:#ddd;--accent:#9b2d5c}
+@media(prefers-color-scheme:dark){:root{--bg:#17161a;--card:#222126;--text:#eee;--muted:#aaa;--line:#3a3840;--accent:#f08ab4}}
+body{margin:0 auto;max-width:640px;padding:16px;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif}
+a{color:var(--accent)}
+summary{font-size:1.15rem;font-weight:700;padding:12px 0;cursor:pointer}
+h3{font-size:1rem}
+.card{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.hm{font-size:1.15rem;font-weight:600}
+small{display:block;color:var(--muted)}
+button{border:0;background:none;color:var(--accent);font-size:1.5rem;cursor:pointer;min-width:44px;min-height:44px}
+</style>
+</head>
+<body>
+<a href="index.html">← Màn chính</a>
+<h1>Tiếng H'Mông cơ bản</h1>
+<main id="app"></main>
+<script>
+// Mỗi dòng: tên file|phiên âm gần đúng|trường hợp dùng
+const topics = [
+["1. greetings_politeness","Chào hỏi, lịch sự",`
+01-nyob_zoo-xin_chào|Nhó dông|Chào khi gặp mặt
+02-koj_puas_nyob_zoo-bạn_có_khoẻ_không|Cò pùa nhó dông|Hỏi thăm sức khoẻ
+03-kuv_nyob_zoo-tôi_khoẻ|Củ nhó dông|Đáp lại lời hỏi thăm
+05-ua_tsaug-cảm_ơn|Ua chào|Khi được giúp đỡ, được tặng quà
+06-sib_ntsib_dua-hẹn_gặp_lại|Sí chí đua|Khi chia tay
+08-mus_zoo-đi_tốt_nhé|Mù dông|Người ở lại chúc người ra về
+09-thov_txim-xin_lỗi|Thỏ chị|Khi làm phiền hoặc mắc lỗi
+10-tsis_ua_cas-không_sao|Chì ua chà|Đáp lại lời xin lỗi
+15-tsis_muaj_dabtsi-không_có_gì|Chì mùa đá chi|Đáp lại lời cảm ơn
+19-pw_zoo-ngủ_ngon|Pư dông|Chúc trước khi đi ngủ`],
+["2. reactions","Cảm thán, khen ngợi",`
+55-zoo_nkauj-đẹp|Dông càu|Khen người hoặc vật đẹp`],
+["3. introductions","Giới thiệu",`
+04-kuv_tseem_kawm_lus_hmoob-tôi_đang_học_tiếng_mông|Củ chệnh cợ lù Mông|Giới thiệu mình là người đang học
+05-kuv_yog_nyab_laj-tôi_là_người_việt|Củ dò nhá là|Giới thiệu quê quán, dân tộc
+06-koj_puas_paub_hais_lus_nyab_laj-bạn_biết_nói_tiếng_việt_không|Cò pùa páo hài lù nhá là|Khi muốn chuyển sang nói tiếng Việt
+07-kuv_tsis_totaub-tôi_không_hiểu|Củ chì to táo|Khi muốn người kia nói lại
+08-kuv_totaub-tôi_hiểu|Củ to táo|Xác nhận đã hiểu`],
+["4. animals","Con vật",`
+48-tus_dev-con_chó|Tù để|Nói về vật nuôi trong nhà
+49-tus_miv-con_mèo|Tù mỉ|Nói về vật nuôi trong nhà
+50-tus_twm-con_trâu|Tù tư|Nói chuyện làm ruộng, chăn thả
+51-tus_nyuj-con_bò|Tù nhù|Nói chuyện chăn nuôi
+52-tus_npua-con_lợn|Tù bua|Chăn nuôi, mua bán, cỗ bàn
+53-tus_qaib-con_gà|Tù cái|Chăn nuôi, bữa ăn
+54-tus_os-con_vịt|Tù ò|Chăn nuôi, bữa ăn`],
+["5. action","Hành động",`
+11-koj_puas_tau_noj_mov-bạn_ăn_cơm_chưa|Cò pùa tao nò mỏ|Câu hỏi thăm thân mật
+12-kuv_noj_mov_lawm-tôi_ăn_cơm_rồi|Củ nò mỏ lơ|Đáp lại câu hỏi ăn cơm
+20-noj_mov-ăn_cơm|Nò mỏ|Mời hoặc rủ ăn cơm
+21-haus-uống|Hàu|Nói về việc uống nước, uống rượu
+22-pw-ngủ|Pư|Nói về việc đi ngủ
+23-mus-đi|Mù|Nói về việc đi đâu đó
+24-ua_si-chơi|Ua si|Nói về vui chơi
+25-kuv_xav_mus_ua_si-tôi_muốn_đi_chơi|Củ xả mù ua si|Bày tỏ mong muốn đi chơi`],
+["6. number","Số đếm",`
+26-ib-1|Í
+27-ob-2|Ó
+28-peb-3|Pế
+29-plaub-4|Pláo
+29-tsib-5|Chí
+31-rau-6|Trau
+32-xya-7|Xia
+33-yim-8|Dị
+34-cuaj-9|Chùa
+35-kaum-10|Cạu
+36-kaum_ib-11|Cạu í
+37-nees_nkaum-20|Nềnh cạu
+38-peb_caug-30|Pế chào
+39-plaub_caug-40|Pláo chào
+40-tsib_caug-50|Chí chào
+41-rau_caum-60|Trau chạu
+42-xya_caum-70|Xia chạu
+43-yim_caum-80|Dị chạu
+44-cuaj_caum-90|Chùa chạu
+45-ib_puas-100|Í pùa
+46-ob_puas-200|Ó pùa
+48-leej-linh_lẻ|Lềnh`],
+["7. times","Thời gian trong ngày",`
+56-kaj_ntug-bình_minh|Cà đù|Nói về lúc trời vừa sáng
+57-sawv_ntxov-buổi_sáng|Sở chỏ|Nói về việc làm buổi sáng
+58-tav_su-buổi_trưa|Tả su|Hẹn giờ, nghỉ trưa
+59-yuav_tsaus_ntuj-buổi_chiều_(sắp_tối)|Dủa chào đù|Lúc trời sắp tối
+60-hmo_ntuj-ban_đêm|Hmo đù|Nói về ban đêm`]
+];
+
+// Mẫu câu chưa có audio: [chữ Hmông, tiếng Việt, ghi chú]
+const phrases = [
+ ["Zoo nkauj heev","Xinh đẹp lắm","Đọc: Dông càu hểnh · Khen nữ giới"],
+ ["Zoo nraug heev","Đẹp trai lắm","Đọc: Dông trào hểnh · Khen nam giới"],
+ ["Ntxim hlub","Dễ thương / Đáng yêu","Đọc: Chị lú · Khen trẻ con, người yêu, thú cưng"],
+ ["Ntxim hlub heev","Dễ thương quá","Đọc: Chị lú hểnh · Nhấn mạnh mức độ đáng yêu"],
+ ["Zoo nkauj kawg li","Cảnh đẹp quá","Đọc: Dông càu cừ li · Khen cảnh vật, đồ vật"],
+ ["Zoo heev","Tuyệt vời / Tốt lắm","Đọc: Dông hểnh · Khen chung (món ăn, việc làm...)"]
+];
+const sentences = [
+ ["Koj zoo nkauj heev","Em/bạn xinh lắm","Đọc: Cò dông càu hểnh · Koj (đọc là Cò) nghĩa là bạn/em/anh"],
+ ["Koj ntxim hlub heev","Em/bạn dễ thương quá","Đọc: Cò chị lú hểnh"],
+ ["Koj luag zoo nkauj heev","Em/bạn cười xinh lắm","Đọc: Cò lùa dông càu hểnh · Luag nghĩa là cười"]
+];
+
+const questions = ["02","06","11"];
+const pretty = s => {
+  const t = s.replace(/_/g," ").replace("việt","Việt").replace("mông","Mông")
+             .replace("nyab laj","Nyab Laj").replace("hmoob","Hmoob");
+  return t[0].toUpperCase() + t.slice(1);
+};
+const card = (hm, vi, note, src) =>
+  `<div class="card"><div><div class="hm">${hm}</div><div>${vi}</div>${note ? `<small>${note}</small>` : ""}</div>${
+    src ? `<button data-src="${src}" aria-label="Nghe ${hm}">▶</button>` : ""}</div>`;
+
+document.getElementById("app").innerHTML = topics.map(([dir, title, files], i) => {
+  let html = files.trim().split("\n").sort((a, b) => parseInt(a) - parseInt(b)).map(line => {
+    const [stem, read, use = "Đếm số, giá tiền, số lượng"] = line.split("|");
+    const [num, hm, vi] = stem.split("-");
+    const q = questions.includes(num) ? "?" : "";
+    const src = `audio/Hmong/${encodeURIComponent(dir)}/${encodeURIComponent(stem)}.mp3`;
+    return card(pretty(hm) + q, pretty(vi) + q, `Đọc: ${read} · ${use}`, src);
+  }).join("");
+  if (dir.endsWith("reactions")) {
+    html += "<h3>Mẫu câu cơ bản (chưa có audio)</h3>" + phrases.map(p => card(...p)).join("")
+          + "<h3>Câu hoàn chỉnh</h3>" + sentences.map(p => card(...p)).join("");
+  }
+  return `<details${i ? "" : " open"}><summary>${i + 1}. ${title}</summary>${html}</details>`;
+}).join("");
+
+const player = new Audio();
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-src]");
+  if (!b) return;
+  player.src = b.dataset.src;
+  player.play().catch(() => alert("Không phát được: " + decodeURIComponent(b.dataset.src)));
+});
+</script>
+</body>
+</html>
